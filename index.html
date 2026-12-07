@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axel Murilo Fotografia</title>
+<meta name="description" content="Axel Murilo, fotógrafo e videomaker de gastronomia em São Paulo. Pratos, carnes, bastidores e campanhas para restaurantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: classic photographer site. Sticky menu, hero with intro, about with photo collage, services with icons, clients, tabbed portfolio, process, CTA banner, footer. Single dark theme by choice. */
+/* Layout: photographer site. Split hero with a live video, featured projects, reels, tabbed gallery, about, services, process, CTA. Single dark theme by choice. */
 :root{
-  --bg:#121110;
-  --panel:#1b1917;
-  --ink:#f1ebe3;
-  --muted:#a39a8e;
+  --bg:#111010;
+  --panel:#1a1816;
+  --panel2:#211e1b;
+  --ink:#f2ece4;
+  --muted:#a59c90;
   --tan:#c9a27a;
   --line:#2f2b27;
   --display:"Playfair Display", Georgia, serif;
@@ -25,99 +27,125 @@
 html{scroll-behavior:smooth}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{max-width:100%;display:block}
+img,video{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--tan);outline-offset:3px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-.label{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.label{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin:0 0 18px}
 .label::before{content:"";width:36px;height:1px;background:var(--tan)}
-h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,3.6vw,48px);line-height:1.15;margin:0 0 24px;text-wrap:balance}
-h2 em,h1 em{font-style:normal;color:var(--tan)}
-.rule{height:1px;background:var(--tan);opacity:.6;margin:28px 0;max-width:420px}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:13px 24px;border:1px solid var(--tan);transition:background .2s,color .2s}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.8vw,52px);line-height:1.12;margin:0 0 20px;text-wrap:balance}
+h2 em,h1 em,h3 em{font-style:italic;color:var(--tan)}
+.lead{color:var(--muted);max-width:58ch;margin:0}
+.rule{height:1px;background:var(--tan);opacity:.55;margin:26px 0;max-width:420px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:13px 24px;border:1px solid var(--tan);background:none;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .btn.solid{background:var(--tan);color:#15120f}
 .btn:hover{background:var(--tan);color:#15120f}
 .btn.solid:hover{background:transparent;color:var(--tan)}
-section{scroll-margin-top:80px}
+section{scroll-margin-top:84px}
+.sec{padding:clamp(80px,10vw,130px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head h2{margin:0}
 
-/* top bar + nav */
-.topbar{border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
-.topbar a:hover{color:var(--tan)}
-.nav{position:sticky;top:0;z-index:20;background:rgba(18,17,16,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(17,16,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;max-width:1320px}
 .logo{display:flex;align-items:center;gap:12px}
 .logo svg{width:34px;height:34px;color:var(--tan)}
 .logo b{white-space:nowrap;font-family:var(--label);font-weight:600;font-size:21px;letter-spacing:.2em;line-height:1}
 .logo small{display:block;font-family:var(--label);font-size:11px;letter-spacing:.32em;color:var(--muted);margin-top:4px}
-.menu{display:flex;gap:30px;font-family:var(--label);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.menu{display:flex;gap:28px;font-family:var(--label);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
 .menu a:hover{color:var(--tan)}
 
 /* hero */
-.hero{position:relative;overflow:hidden}
-.hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,17,16,.96) 0%,rgba(18,17,16,.8) 35%,rgba(18,17,16,.15) 70%,rgba(18,17,16,0) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(90px,12vw,170px)}
-.hero .hi{font-family:var(--label);font-weight:600;font-size:clamp(22px,2.4vw,30px);letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--ink)}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,7vw,92px);line-height:1;margin:6px 0 24px}
-.hero p{max-width:46ch;color:#d9d0c4;margin:0 0 36px;font-size:17px}
-.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
-
-/* about */
-.about{padding:clamp(80px,10vw,130px) 0;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
-.collage{position:relative;aspect-ratio:1/0.9}
-.collage img{position:absolute;object-fit:cover;box-shadow:0 24px 48px rgba(0,0,0,.5)}
-.collage .c1{left:24%;top:0;width:58%;height:68%}
-.collage .c2{left:0;top:40%;width:52%;height:50%;z-index:2}
-.collage .c3{right:0;top:58%;width:40%;height:42%;z-index:3;border:6px solid var(--bg)}
-.about p{color:var(--muted);margin:0 0 16px;max-width:56ch}
-.sign{font-family:var(--display);font-style:italic;font-size:28px;color:var(--tan);margin-top:24px}
-
-/* services */
-.services{padding:clamp(40px,6vw,80px) 0 clamp(80px,10vw,130px);display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,90px);align-items:center}
-.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:40px}
-.svc svg{width:44px;height:44px;color:var(--tan);stroke-width:1.3}
-.svc h3{font-family:var(--display);font-weight:500;font-size:21px;margin:14px 0 8px}
-.svc p{margin:0;color:var(--muted);font-size:15px}
-.collage2{position:relative;aspect-ratio:1/0.95}
-.collage2 img{position:absolute;object-fit:cover;box-shadow:0 24px 48px rgba(0,0,0,.5)}
-.collage2 .d1{left:8%;top:0;width:70%;height:50%}
-.collage2 .d2{right:0;top:34%;width:46%;height:44%;z-index:2}
-.collage2 .d3{left:0;top:52%;width:58%;height:46%;z-index:3}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#2a1f16 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(64px,8vw,110px);max-width:1320px}
+.hi{font-family:var(--label);font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:.14em;text-transform:uppercase;margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,7.6vw,112px);line-height:.98;margin:8px 0 26px;letter-spacing:-.01em}
+.hero p.intro{max-width:44ch;color:#d9d0c4;margin:0 0 34px;font-size:18px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(20px,4vw,44px);margin-top:48px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts div{font-family:var(--label);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.stage{position:relative;height:clamp(460px,46vw,640px)}
+.stage .reel{position:absolute;right:6%;top:0;width:54%;height:100%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);border:1px solid #3a332c}
+.stage .reel video{width:100%;height:100%;object-fit:cover}
+.stage .ph1{position:absolute;left:0;bottom:8%;width:48%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.6);border:6px solid var(--bg);z-index:2}
+.stage .ph2{position:absolute;left:12%;top:4%;width:34%;aspect-ratio:1;object-fit:cover;opacity:.9;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.stage .tag{position:absolute;right:calc(6% + 14px);bottom:14px;z-index:3;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;background:rgba(17,16,16,.75);padding:6px 10px;display:flex;align-items:center;gap:8px}
+.stage .tag i{width:7px;height:7px;border-radius:50%;background:#e0533d;display:block}
 
 /* clients */
-.clients{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:44px 0}
-.clients .wrap{display:flex;align-items:center;gap:clamp(24px,6vw,80px);flex-wrap:wrap}
+.clients{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.clients .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(28px,7vw,96px);flex-wrap:wrap}
 .clients .label{margin:0}
 .wm{font-family:var(--display);font-size:30px;letter-spacing:.04em;opacity:.85}
 .wm.caps{font-family:var(--label);font-weight:600;letter-spacing:.32em;font-size:22px}
 
-/* portfolio */
-.portfolio{padding:clamp(80px,10vw,130px) 0}
-.ph-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
-.ph-head h2{margin:0}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:64px}
-.cat{position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;border:0;padding:0;background:none;color:var(--ink);text-align:left;font:inherit}
-.cat img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.cat:hover img{transform:scale(1.05)}
-.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0) 55%)}
-.cat span{position:absolute;left:20px;bottom:18px;z-index:2}
-.cat small{display:block;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tan)}
-.cat b{font-family:var(--display);font-weight:400;font-size:22px}
+/* projects */
+.project{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:center;margin-bottom:clamp(80px,10vw,130px)}
+.project:last-child{margin-bottom:0}
+.p-media{grid-column:1/8;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(380px,40vw,560px)}
+.p-media button{border:0;padding:0;background:var(--panel);cursor:zoom-in;overflow:hidden;position:relative}
+.p-media button:first-child{grid-row:1/3}
+.p-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.p-media button:hover img{transform:scale(1.04)}
+.p-text{grid-column:9/13}
+.project.flip .p-media{grid-column:6/13;grid-row:1}
+.project.flip .p-text{grid-column:1/5;grid-row:1}
+.p-text .meta{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--tan);margin:0 0 12px}
+.p-text h3{font-family:var(--display);font-weight:400;font-size:clamp(32px,3.2vw,44px);line-height:1.08;margin:0 0 18px}
+.p-text p{color:var(--muted);margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.tags li{font-family:var(--label);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:4px 12px;color:var(--ink)}
+.count{font-family:var(--display);font-style:italic;color:var(--tan)}
+
+/* videos */
+.videos{background:var(--panel)}
+.feature{position:relative;margin-bottom:28px;background:#000}
+.feature video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--tan) transparent}
+.reel-card{scroll-snap-align:start;position:relative;aspect-ratio:9/16;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;color:var(--ink);text-align:left;font:inherit;min-width:0}
+.reel-card video{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.reel-card:hover video{transform:scale(1.04)}
+.reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%)}
+.reel-card span{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.reel-card small{display:block;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--tan)}
+.reel-card b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2}
+.reel-card .play{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.reel-card .play::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--tan);color:var(--tan)}
+
+/* gallery */
 .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px}
 .tabs button{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;background:none;color:var(--muted);border:1px solid transparent;padding:7px 16px;cursor:pointer}
 .tabs button:hover{color:var(--ink)}
-.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
-.masonry{columns:4 240px;column-gap:16px}
-.masonry figure{margin:0 0 16px;break-inside:avoid;position:relative;overflow:hidden;cursor:zoom-in;background:var(--panel)}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--tan)}
+.masonry{columns:4 240px;column-gap:14px}
+.masonry figure{margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;cursor:zoom-in;background:var(--panel)}
 .masonry img{width:100%;height:auto;transition:transform .7s,opacity .3s}
-.masonry figure:hover img{transform:scale(1.04);opacity:.75}
+.masonry figure:hover img{transform:scale(1.04);opacity:.78}
 .masonry figcaption{position:absolute;left:14px;right:14px;bottom:12px;font-family:var(--label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;opacity:0;transition:opacity .3s}
 .masonry figure:hover figcaption,.masonry figure:focus-visible figcaption{opacity:1}
 .masonry figure[hidden]{display:none}
+.more{text-align:center;margin-top:28px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,90px);align-items:center}
+.collage{position:relative;aspect-ratio:1/0.92}
+.collage img{position:absolute;object-fit:cover;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.collage .c1{left:22%;top:0;width:60%;height:66%}
+.collage .c2{left:0;top:40%;width:52%;height:52%;z-index:2}
+.collage .c3{right:0;top:58%;width:42%;height:42%;z-index:3;border:6px solid var(--bg)}
+.about p{color:var(--muted);margin:0 0 16px;max-width:56ch}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 30px;margin-top:34px}
+.svc svg{width:40px;height:40px;color:var(--tan);stroke-width:1.3}
+.svc h3{font-family:var(--display);font-weight:500;font-size:21px;margin:12px 0 6px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
 
 /* process */
-.process{background:var(--panel);padding:clamp(70px,9vw,110px) 0}
+.process{background:var(--panel)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px;counter-reset:st}
 .step{border-top:1px solid var(--line);padding-top:22px}
 .step::before{counter-increment:st;content:"0" counter(st);font-family:var(--display);font-size:40px;color:var(--tan);line-height:1}
@@ -130,42 +158,44 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(48px,7vw,92px);lin
 .cta::after{content:"";position:absolute;inset:0;background:rgba(14,12,10,.72)}
 .cta .wrap{position:relative;z-index:2;padding-top:clamp(90px,11vw,150px);padding-bottom:clamp(90px,11vw,150px)}
 .cta p.k{color:#d9d0c4;margin:0 0 10px;font-size:18px}
-.cta h2{font-size:clamp(40px,5.5vw,72px);display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:40px}
+.cta h2{font-size:clamp(42px,5.6vw,76px);display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:40px}
 .cta h2::before,.cta h2::after{content:"";width:clamp(30px,6vw,80px);height:1px;background:var(--tan)}
 .cta .contacts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 
-/* footer */
-footer{padding:56px 0 40px;text-align:center}
+footer{padding:56px 0 40px;text-align:center;border-top:1px solid var(--line)}
 footer .logo{justify-content:center;margin-bottom:24px}
 footer nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-family:var(--label);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin-bottom:22px}
 footer nav a:hover{color:var(--tan)}
 footer p{color:var(--muted);font-size:13px;margin:6px 0}
 
-/* lightbox */
+/* modal (photos and videos) */
 .lb{position:fixed;inset:0;background:rgba(8,7,6,.97);z-index:50;display:none;align-items:center;justify-content:center;padding:56px 72px}
 .lb.open{display:flex}
-.lb img{max-height:100%;max-width:100%;object-fit:contain}
+.lb img,.lb video{max-height:100%;max-width:100%;object-fit:contain}
 .lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted)}
 .lb button{position:absolute;background:none;border:0;color:var(--ink);font:inherit;font-size:32px;cursor:pointer;padding:12px 18px;line-height:1}
 .lb .x{top:10px;right:14px}
 .lb .prev{left:8px;top:50%;transform:translateY(-50%)}
 .lb .next{right:8px;top:50%;transform:translateY(-50%)}
 
-@media (max-width:960px){
+@media (max-width:980px){
   .menu{display:none}
-  .about,.services{grid-template-columns:1fr}
-  .services .collage2{order:2}
-  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .stage{height:520px}
+  .p-media,.project.flip .p-media,.p-text,.project.flip .p-text{grid-column:1/-1;grid-row:auto}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero::after{background:linear-gradient(90deg,rgba(18,17,16,.95) 0%,rgba(18,17,16,.75) 60%,rgba(18,17,16,.4) 100%)}
 }
 @media (max-width:560px){
   .nav .btn{padding:10px 14px;font-size:12px}
   .logo small{display:none}
-  .topbar{display:none}
+  .hide-s{display:none}
+  .facts{gap:18px 28px}
+  .facts b{font-size:22px}
   .logo b{font-size:17px;letter-spacing:.14em}
+  .stage{height:440px}
+  .p-media{height:320px}
   .svc-grid,.steps{grid-template-columns:1fr}
-  .lb{padding:56px 12px}
+  .lb{padding:56px 10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -175,102 +205,101 @@ footer p{color:var(--muted);font-size:13px;margin:6px 0}
   <symbol id="cam" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15h9l3-5h12l3 5h9v23H6z"/><circle cx="24" cy="26" r="8"/><circle cx="24" cy="26" r="3.5"/></symbol>
 </svg>
 
-<div class="topbar"><div class="wrap">
-  <span>Fotografia gastronômica · São Paulo</span>
-  <span><a href="https://wa.me/5511958652530">(11) 95865-2530</a> &nbsp;·&nbsp; <a href="mailto:axelmurilo2016@gmail.com">axelmurilo2016@gmail.com</a></span>
-</div></div>
-
 <header class="nav"><div class="wrap">
-  <a class="logo" href="#inicio"><svg><use href="#cam"/></svg><span><b>AXEL MURILO</b><small>FOTOGRAFIA</small></span></a>
-  <nav class="menu" aria-label="Menu"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></nav>
-  <a class="btn" href="https://wa.me/5511958652530">Pedir orçamento</a>
+  <a class="logo" href="#inicio"><svg><use href="#cam"/></svg><span><b>AXEL MURILO</b><small>FOTO · VÍDEO</small></span></a>
+  <nav class="menu" aria-label="Menu"><a href="#projetos">Projetos</a><a href="#videos">Vídeos</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <a class="btn" href="https://wa.me/5511958652530">Pedir <span class="hide-s">orçamento</span></a>
 </div></header>
 
 <main>
 <section class="hero" id="inicio">
-  <img src="hero.jpg" alt="Mãos do chef segurando um corte de wagyu marmorizado">
   <div class="wrap">
-    <p class="hi">Olá! Eu sou</p>
-    <h1>Axel <em>Murilo</em></h1>
-    <p>Fotógrafo de gastronomia. Fotografo pratos, carnes e bastidores de cozinha para restaurantes, deliveries e marcas de comida, com luz quente e muita textura.</p>
-    <div class="ctas"><a class="btn solid" href="#portfolio">Ver portfólio</a><a class="btn" href="#contato">Fale comigo</a></div>
-  </div>
-</section>
-
-<div class="wrap">
-  <section class="about" id="sobre">
-    <div class="collage">
-      <img class="c1" src="mesa-natal.jpg" alt="Mesa de Natal" loading="lazy">
-      <img class="c2" src="tbone.jpg" alt="T-bone fatiado" loading="lazy">
-      <img class="c3" src="empanado-ouro.jpg" alt="Empanado com alho assado" loading="lazy">
-    </div>
     <div>
-      <p class="label">Sobre mim</p>
-      <h2>Fotografia que dá <em>fome</em>.</h2>
-      <div class="rule"></div>
-      <p>Trabalho dentro da cozinha, perto de quem cozinha. Monto a luz no próprio restaurante e fotografo o prato no ponto em que ele sai para o salão.</p>
-      <p>O resultado são imagens que mostram o que o cliente vai receber de verdade: o marmoreio do wagyu, a crosta do empanado, o brilho do pão do burger, com a atmosfera da casa.</p>
-      <p class="sign">Axel Murilo</p>
-    </div>
-  </section>
-
-  <section class="services" id="servicos">
-    <div>
-      <p class="label">Serviços</p>
-      <h2>O que eu posso fazer<br>pelo seu <em>cardápio</em></h2>
-      <div class="rule"></div>
-      <div class="svc-grid">
-        <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="9" y="6" width="30" height="36"/><path d="M15 15h18M15 22h18M15 29h12"/></svg><h3>Cardápio</h3><p>Pratos com padrão de luz e ângulo para menu, site e apps de delivery.</p></div>
-        <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M6 16l18-9 18 9-18 9z"/><path d="M6 16v16l18 9 18-9V16M24 25v16"/></svg><h3>Produto</h3><p>Cortes, embalagens e peças inteiras, com o detalhe que mostra a qualidade.</p></div>
-        <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><circle cx="24" cy="15" r="7"/><path d="M10 42c1-9 6-14 14-14s13 5 14 14"/></svg><h3>Bastidores</h3><p>O chef, a bancada e o preparo, para redes sociais e marca.</p></div>
-        <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="7" y="10" width="34" height="31"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25l2 4 4.5.6-3.2 3 .8 4.4-4.1-2.2-4.1 2.2.8-4.4-3.2-3 4.5-.6z"/></svg><h3>Campanhas</h3><p>Mesas montadas para Natal, Réveillon e datas comerciais.</p></div>
+      <p class="hi">Olá! Eu sou</p>
+      <h1>Axel <em>Murilo</em></h1>
+      <p class="intro">Fotógrafo e videomaker de gastronomia em São Paulo. Crio fotos e vídeos de pratos, carnes, bastidores e campanhas para restaurantes e marcas de comida.</p>
+      <div class="ctas"><a class="btn solid" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Fale comigo</a></div>
+      <div class="facts">
+        <div><b>Foto</b>Cardápio e produto</div>
+        <div><b>Vídeo</b>Reels e institucional</div>
+        <div><b>Campanha</b>Datas comemorativas</div>
       </div>
     </div>
-    <div class="collage2">
-      <img class="d1" src="tabua-wagyu.jpg" alt="Wagyu na tábua" loading="lazy">
-      <img class="d2" src="caixa-aberta.jpg" alt="Wagyu na caixa" loading="lazy">
-      <img class="d3" src="bife-creme.jpg" alt="Bife sobre creme de espinafre" loading="lazy">
+    <div class="stage" aria-hidden="true">
+      <img class="ph2" src="r-brinde.jpg" alt="">
+      <div class="reel"><video src="hero-loop.mp4" poster="hero-loop.jpg" autoplay muted loop playsinline></video></div>
+      <img class="ph1" src="n-peru-vertical.jpg" alt="">
+      <span class="tag"><i></i>Reel · Varanda Grill</span>
     </div>
-  </section>
-</div>
-
-<section class="clients" aria-label="Clientes">
-  <div class="wrap"><p class="label">Trabalhei com</p><span class="wm caps">VARANDA</span><span class="wm">Intermezzo</span></div>
+  </div>
 </section>
 
-<section class="portfolio" id="portfolio"><div class="wrap">
-  <div class="ph-head"><div><p class="label">Portfólio</p><h2>Trabalhos <em>recentes</em></h2></div></div>
-  <div class="cats">
-    <button type="button" class="cat" data-go="pratos"><img src="tender-abobora.jpg" alt="" loading="lazy"><span><small>01</small><b>Pratos</b></span></button>
-    <button type="button" class="cat" data-go="carnes"><img src="wagyu-marmoreio.jpg" alt="" loading="lazy"><span><small>02</small><b>Carnes e wagyu</b></span></button>
-    <button type="button" class="cat" data-go="bastidores"><img src="chef-retrato.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span><small>03</small><b>Bastidores</b></span></button>
-    <button type="button" class="cat" data-go="casual"><img src="burger.jpg" alt="" loading="lazy"><span><small>04</small><b>Casual</b></span></button>
-  </div>
+<section class="clients" aria-label="Clientes">
+  <div class="wrap"><p class="label">Trabalhei com</p><span class="wm caps">VARANDA GRILL</span><span class="wm">Intermezzo</span></div>
+</section>
+
+<section class="sec" id="projetos"><div class="wrap">
+  <div class="head"><div><p class="label">Projetos em destaque</p><h2>Campanhas <em>recentes</em></h2></div><p class="lead">Ensaios completos, do briefing à entrega das fotos para cardápio, redes sociais, e-mail e site.</p></div>
+  <article class="project"><div class="p-media"><button type="button" data-proj="natal" data-idx="0" aria-label="Abrir foto: Peru assado com arroz e farofa"><img src="n-peru-panelas.jpg" alt="Peru assado com arroz e farofa" loading="lazy"></button><button type="button" data-proj="natal" data-idx="1" aria-label="Abrir foto: Molho de mostarda sobre o pernil"><img src="n-pernil-molho.jpg" alt="Molho de mostarda sobre o pernil" loading="lazy"></button><button type="button" data-proj="natal" data-idx="2" aria-label="Abrir foto: Costela suína com barbecue"><img src="n-costela.jpg" alt="Costela suína com barbecue" loading="lazy"></button></div><div class="p-text"><p class="meta">Varanda Grill · Natal 2026</p><h3>Delivery de <em>Natal</em></h3><p>Ensaio da ceia para encomenda: peru assado, pernil com molho de mostarda e costela com barbecue. As fotos viraram catálogo de WhatsApp, carrossel, stories, e-mail e página de vendas.</p><ul class="tags"><li>Produto</li><li>Delivery</li><li>Campanha</li></ul><button type="button" class="btn" data-proj="natal" data-idx="0">Ver as <span class="count">10</span> fotos</button></div></article><article class="project flip"><div class="p-media"><button type="button" data-proj="reveillon" data-idx="0" aria-label="Abrir foto: Mesa de Réveillon"><img src="r-mesa.jpg" alt="Mesa de Réveillon" loading="lazy"></button><button type="button" data-proj="reveillon" data-idx="1" aria-label="Abrir foto: Brinde da virada"><img src="r-brinde.jpg" alt="Brinde da virada" loading="lazy"></button><button type="button" data-proj="reveillon" data-idx="2" aria-label="Abrir foto: Couvert"><img src="r-couvert.jpg" alt="Couvert" loading="lazy"></button></div><div class="p-text"><p class="meta">Varanda Grill · Réveillon 2026</p><h3>Menu de <em>Réveillon</em></h3><p>Menu em sete etapas fotografado prato a prato e na mesa montada, do couvert ao brinde da virada. Material para carrossel, livreto, e-mail e reservas.</p><ul class="tags"><li>Cardápio</li><li>Mesa posta</li><li>Campanha</li></ul><button type="button" class="btn" data-proj="reveillon" data-idx="0">Ver as <span class="count">14</span> fotos</button></div></article><article class="project"><div class="p-media"><button type="button" data-proj="wagyu" data-idx="0" aria-label="Abrir foto: Wagyu nas mãos do chef"><img src="hero.jpg" alt="Wagyu nas mãos do chef" loading="lazy"></button><button type="button" data-proj="wagyu" data-idx="1" aria-label="Abrir foto: Wagyu na caixa"><img src="caixa-aberta.jpg" alt="Wagyu na caixa" loading="lazy"></button><button type="button" data-proj="wagyu" data-idx="2" aria-label="Abrir foto: Marmoreio do wagyu"><img src="wagyu-marmoreio.jpg" alt="Marmoreio do wagyu" loading="lazy"></button></div><div class="p-text"><p class="meta">Intermezzo · Wagyu Japan</p><h3>Wagyu, da caixa <em>à brasa</em></h3><p>Do marmoreio do corte cru à embalagem entregue ao cliente. Produto e bastidores com o chef, para e-commerce e redes sociais.</p><ul class="tags"><li>Produto</li><li>Bastidores</li><li>E-commerce</li></ul><button type="button" class="btn" data-proj="wagyu" data-idx="0">Ver as <span class="count">10</span> fotos</button></div></article>
+</div></section>
+
+<section class="sec videos" id="videos"><div class="wrap">
+  <div class="head"><div><p class="label">Vídeos</p><h2>Comida em <em>movimento</em></h2></div>
+    <div class="arrows"><button type="button" id="rprev" aria-label="Vídeos anteriores">‹</button><button type="button" id="rnext" aria-label="Próximos vídeos">›</button></div></div>
+  <div class="feature"><video src="dining-experience.mp4" poster="dining-experience.jpg" controls preload="none" playsinline></video></div>
+  <div class="reels" id="reels"><button type="button" class="reel-card" data-idx="0" data-src="varanda-brasa.mp4" data-title="Brasa e corte · Varanda Grill" aria-label="Assistir: Brasa e corte"><video src="varanda-brasa.mp4" poster="varanda-brasa.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>Brasa e corte</b></span></button><button type="button" class="reel-card" data-idx="1" data-src="varanda-30.mp4" data-title="30 anos de Varanda · Varanda Grill" aria-label="Assistir: 30 anos de Varanda"><video src="varanda-30.mp4" poster="varanda-30.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>30 anos de Varanda</b></span></button><button type="button" class="reel-card" data-idx="2" data-src="varanda-chef.mp4" data-title="Do corte à taça · Varanda Grill" aria-label="Assistir: Do corte à taça"><video src="varanda-chef.mp4" poster="varanda-chef.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>Do corte à taça</b></span></button><button type="button" class="reel-card" data-idx="3" data-src="varanda-salao.mp4" data-title="O salão em serviço · Varanda Grill" aria-label="Assistir: O salão em serviço"><video src="varanda-salao.mp4" poster="varanda-salao.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>O salão em serviço</b></span></button><button type="button" class="reel-card" data-idx="4" data-src="varanda-drink.mp4" data-title="O drink da casa · Varanda Grill" aria-label="Assistir: O drink da casa"><video src="varanda-drink.mp4" poster="varanda-drink.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>O drink da casa</b></span></button><button type="button" class="reel-card" data-idx="5" data-src="varanda-coqueteis.mp4" data-title="Carta de coquetéis · Varanda Grill" aria-label="Assistir: Carta de coquetéis"><video src="varanda-coqueteis.mp4" poster="varanda-coqueteis.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>Carta de coquetéis</b></span></button><button type="button" class="reel-card" data-idx="6" data-src="intermezzo-corte.mp4" data-title="Cortes elevados · Intermezzo" aria-label="Assistir: Cortes elevados"><video src="intermezzo-corte.mp4" poster="intermezzo-corte.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Intermezzo</small><b>Cortes elevados</b></span></button></div>
+</div></section>
+
+<section class="sec" id="portfolio"><div class="wrap">
+  <div class="head"><div><p class="label">Portfólio</p><h2>Todas as <em>fotos</em></h2></div></div>
   <div class="tabs" role="group" aria-label="Filtrar portfólio" id="tabs">
-    <button type="button" data-f="all" aria-pressed="true">Todos</button>
-    <button type="button" data-f="pratos" aria-pressed="false">Pratos</button>
+    <button type="button" data-f="all" aria-pressed="true">Todas</button>
+    <button type="button" data-f="natal" aria-pressed="false">Natal</button>
+    <button type="button" data-f="reveillon" aria-pressed="false">Réveillon</button>
     <button type="button" data-f="carnes" aria-pressed="false">Carnes e wagyu</button>
     <button type="button" data-f="bastidores" aria-pressed="false">Bastidores</button>
     <button type="button" data-f="casual" aria-pressed="false">Casual</button>
   </div>
   <div class="masonry" id="gallery"></div>
+  <div class="more"><button type="button" class="btn" id="more">Ver mais fotos</button></div>
 </div></section>
 
-<section class="process" aria-labelledby="pt"><div class="wrap">
+<section class="sec" id="sobre"><div class="wrap about">
+  <div class="collage">
+    <img class="c1" src="r-mesa.jpg" alt="Mesa de Réveillon" loading="lazy">
+    <img class="c2" src="tbone.jpg" alt="T-bone fatiado" loading="lazy">
+    <img class="c3" src="n-pernil-molho.jpg" alt="Molho de mostarda sobre o pernil" loading="lazy">
+  </div>
+  <div>
+    <p class="label">Sobre mim</p>
+    <h2>Foto e vídeo que dão <em>fome</em>.</h2>
+    <div class="rule"></div>
+    <p>Trabalho dentro da cozinha, perto de quem cozinha. Monto a luz no próprio restaurante e fotografo o prato no ponto em que ele sai para o salão.</p>
+    <p>O resultado são imagens que mostram o que o cliente vai receber de verdade, com a atmosfera da casa.</p>
+    <div class="svc-grid" id="servicos">
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="9" y="6" width="30" height="36"/><path d="M15 15h18M15 22h18M15 29h12"/></svg><h3>Cardápio</h3><p>Pratos com padrão de luz e ângulo para menu, site e delivery.</p></div>
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M6 16l18-9 18 9-18 9z"/><path d="M6 16v16l18 9 18-9V16M24 25v16"/></svg><h3>Produto</h3><p>Cortes, embalagens e peças inteiras, com o detalhe que mostra a qualidade.</p></div>
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="6" y="12" width="26" height="24"/><path d="M32 20l10-6v20l-10-6"/></svg><h3>Vídeo</h3><p>Reels, bastidores e vídeos institucionais para redes e site.</p></div>
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="7" y="10" width="34" height="31"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25l2 4 4.5.6-3.2 3 .8 4.4-4.1-2.2-4.1 2.2.8-4.4-3.2-3 4.5-.6z"/></svg><h3>Campanhas</h3><p>Natal, Réveillon e datas comerciais, com mesa montada e cenário.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec process" aria-labelledby="pt"><div class="wrap">
   <p class="label">Como funciona</p>
   <h2 id="pt">Do briefing à <em>entrega</em></h2>
   <div class="steps">
-    <div class="step"><h3>Briefing</h3><p>Conversamos sobre os pratos, o uso das fotos e o estilo da casa.</p></div>
-    <div class="step"><h3>Produção</h3><p>Levo a luz até a cozinha e fotografo cada prato assim que fica pronto.</p></div>
-    <div class="step"><h3>Edição</h3><p>Tratamento de cor e textura, com padrão para todo o cardápio.</p></div>
-    <div class="step"><h3>Entrega</h3><p>Arquivos nos formatos de menu, site, delivery e redes sociais.</p></div>
+    <div class="step"><h3>Briefing</h3><p>Conversamos sobre os pratos, o uso das imagens e o estilo da casa.</p></div>
+    <div class="step"><h3>Produção</h3><p>Levo luz e câmera até a cozinha e fotografo cada prato assim que fica pronto.</p></div>
+    <div class="step"><h3>Edição</h3><p>Tratamento de cor e montagem dos vídeos, com padrão para toda a campanha.</p></div>
+    <div class="step"><h3>Entrega</h3><p>Arquivos nos formatos de cardápio, site, delivery, feed e stories.</p></div>
   </div>
 </div></section>
 
 <section class="cta" id="contato">
-  <img src="tbone-detalhe.jpg" alt="" loading="lazy">
+  <img src="n-ceia.jpg" alt="" loading="lazy">
   <div class="wrap">
-    <p class="k">Quer fotos novas para o seu cardápio?</p>
+    <p class="k">Quer fotos e vídeos novos para o seu restaurante?</p>
     <h2>Fale comigo</h2>
     <div class="contacts">
       <a class="btn solid" href="https://wa.me/5511958652530">WhatsApp (11) 95865-2530</a>
@@ -281,49 +310,73 @@ footer p{color:var(--muted);font-size:13px;margin:6px 0}
 </main>
 
 <footer><div class="wrap">
-  <a class="logo" href="#inicio"><svg><use href="#cam"/></svg><span><b>AXEL MURILO</b><small>FOTOGRAFIA</small></span></a>
-  <nav aria-label="Rodapé"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#portfolio">Portfólio</a><a href="#contato">Contato</a></nav>
-  <p>(11) 95865-2530 · axelmurilo2016@gmail.com</p>
+  <a class="logo" href="#inicio"><svg><use href="#cam"/></svg><span><b>AXEL MURILO</b><small>FOTO · VÍDEO</small></span></a>
+  <nav aria-label="Rodapé"><a href="#projetos">Projetos</a><a href="#videos">Vídeos</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+  <p>São Paulo · (11) 95865-2530 · axelmurilo2016@gmail.com</p>
   <p>© 2026 Axel Murilo Fotografia</p>
 </div></footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Mídia ampliada">
   <button type="button" class="x" aria-label="Fechar">×</button>
-  <button type="button" class="prev" aria-label="Foto anterior">‹</button>
-  <img id="lbimg" alt="">
-  <button type="button" class="next" aria-label="Próxima foto">›</button>
+  <button type="button" class="prev" aria-label="Anterior">‹</button>
+  <div id="lbbox" style="display:contents"></div>
+  <button type="button" class="next" aria-label="Próxima">›</button>
   <div class="cap" id="lbcap"></div>
 </div>
 
 <script>
-const PHOTOS = [{"f": "mesa-natal.jpg", "t": "Mesa de Natal", "c": "pratos", "w": 1800, "h": 1200}, {"f": "tender-abobora.jpg", "t": "Tender com purê de abóbora", "c": "pratos", "w": 1800, "h": 1200}, {"f": "empanado-ouro.jpg", "t": "Empanado com alho assado", "c": "pratos", "w": 1800, "h": 1200}, {"f": "bife-creme.jpg", "t": "Bife sobre creme de espinafre", "c": "pratos", "w": 1800, "h": 1200}, {"f": "mesa-servida.jpg", "t": "Mesa servida", "c": "pratos", "w": 1800, "h": 1200}, {"f": "linguica-salada.jpg", "t": "Linguiça e salada fresca", "c": "pratos", "w": 1800, "h": 1478}, {"f": "vazio-farofa.jpg", "t": "Corte grelhado com farofa", "c": "pratos", "w": 1800, "h": 1200}, {"f": "bife-batata.jpg", "t": "Bife com batata palha", "c": "pratos", "w": 1800, "h": 1200}, {"f": "salada-manga.jpg", "t": "Salada com manga", "c": "pratos", "w": 1800, "h": 1200}, {"f": "tbone-detalhe.jpg", "t": "T-bone, detalhe", "c": "carnes", "w": 1800, "h": 1200}, {"f": "tbone.jpg", "t": "T-bone fatiado", "c": "carnes", "w": 1800, "h": 1200}, {"f": "tbone-lateral.jpg", "t": "T-bone servido", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-marmoreio.jpg", "t": "Marmoreio do wagyu", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-peca.jpg", "t": "Peça de wagyu", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-cortes.jpg", "t": "Cortes de wagyu", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-wasabi.jpg", "t": "Wagyu selado com wasabi", "c": "carnes", "w": 1800, "h": 1200}, {"f": "chef-retrato.jpg", "t": "O chef e a caixa", "c": "bastidores", "w": 1200, "h": 1800}, {"f": "caixa-intermezzo.jpg", "t": "Embalagem Intermezzo", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "caixa-aberta.jpg", "t": "Wagyu na caixa", "c": "bastidores", "w": 1800, "h": 1522}, {"f": "chef-corte.jpg", "t": "Corte na bancada", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "tabua-wagyu.jpg", "t": "Wagyu na tábua", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "pacote.jpg", "t": "Pacote kraft", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "burger.jpg", "t": "Cheeseburger", "c": "casual", "w": 1800, "h": 1200}, {"f": "combo.jpg", "t": "Combo com dois burgers", "c": "casual", "w": 1800, "h": 1200}, {"f": "fish-chips.jpg", "t": "Fish and chips", "c": "casual", "w": 1800, "h": 1200}, {"f": "fish-chips-mesa.jpg", "t": "Fish and chips na mesa", "c": "casual", "w": 1800, "h": 1200}];
+const PHOTOS = [{"f": "n-peru-panelas.jpg", "t": "Peru assado com arroz e farofa", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-peru-travessa.jpg", "t": "Peru na travessa", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-peru-vertical.jpg", "t": "Peru recheado", "c": "natal", "w": 1298, "h": 1800}, {"f": "n-peru-tabua.jpg", "t": "Peru na tábua", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-pernil.jpg", "t": "Pernil com molho de mostarda", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-pernil-molho.jpg", "t": "Molho de mostarda sobre o pernil", "c": "natal", "w": 1200, "h": 1800}, {"f": "n-pernil-detalhe.jpg", "t": "Pernil fatiado, detalhe", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-costela.jpg", "t": "Costela suína com barbecue", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-costela-cima.jpg", "t": "Costela vista de cima", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-ceia.jpg", "t": "Ceia completa", "c": "natal", "w": 1800, "h": 1200}, {"f": "r-mesa.jpg", "t": "Mesa de Réveillon", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-mesa-cima.jpg", "t": "Menu completo visto de cima", "c": "reveillon", "w": 1800, "h": 1528}, {"f": "r-brinde.jpg", "t": "Brinde da virada", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-couvert.jpg", "t": "Couvert", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-coalho.jpg", "t": "Queijo coalho com mel", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-linguica.jpg", "t": "Linguiça com salada", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-teen-beef.jpg", "t": "Teen beef com batata", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-panqueca.jpg", "t": "Panqueca com sorvete", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-cheesecake.jpg", "t": "Cheesecake de goiabada", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "mesa-natal.jpg", "t": "Mesa de Natal", "c": "natal", "w": 1800, "h": 1200}, {"f": "tender-abobora.jpg", "t": "Tender com purê de abóbora", "c": "natal", "w": 1800, "h": 1200}, {"f": "empanado-ouro.jpg", "t": "Empanado com alho assado", "c": "natal", "w": 1800, "h": 1200}, {"f": "bife-creme.jpg", "t": "Bife sobre creme de espinafre", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "mesa-servida.jpg", "t": "Mesa servida", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "linguica-salada.jpg", "t": "Linguiça e salada fresca", "c": "reveillon", "w": 1800, "h": 1478}, {"f": "vazio-farofa.jpg", "t": "Corte grelhado com farofa", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "bife-batata.jpg", "t": "Bife com batata palha", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "salada-manga.jpg", "t": "Salada com manga", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "tbone-detalhe.jpg", "t": "T-bone, detalhe", "c": "carnes", "w": 1800, "h": 1200}, {"f": "tbone.jpg", "t": "T-bone fatiado", "c": "carnes", "w": 1800, "h": 1200}, {"f": "tbone-lateral.jpg", "t": "T-bone servido", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-marmoreio.jpg", "t": "Marmoreio do wagyu", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-peca.jpg", "t": "Peça de wagyu", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-cortes.jpg", "t": "Cortes de wagyu", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-wasabi.jpg", "t": "Wagyu selado com wasabi", "c": "carnes", "w": 1800, "h": 1200}, {"f": "chef-retrato.jpg", "t": "O chef e a caixa", "c": "bastidores", "w": 1200, "h": 1800}, {"f": "caixa-intermezzo.jpg", "t": "Embalagem Intermezzo", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "caixa-aberta.jpg", "t": "Wagyu na caixa", "c": "bastidores", "w": 1800, "h": 1522}, {"f": "chef-corte.jpg", "t": "Corte na bancada", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "tabua-wagyu.jpg", "t": "Wagyu na tábua", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "pacote.jpg", "t": "Pacote kraft", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "burger.jpg", "t": "Cheeseburger", "c": "casual", "w": 1800, "h": 1200}, {"f": "combo.jpg", "t": "Combo com dois burgers", "c": "casual", "w": 1800, "h": 1200}, {"f": "fish-chips.jpg", "t": "Fish and chips", "c": "casual", "w": 1800, "h": 1200}, {"f": "fish-chips-mesa.jpg", "t": "Fish and chips na mesa", "c": "casual", "w": 1800, "h": 1200}];
+const PROJECTS = {"natal": [{"f": "n-peru-panelas.jpg", "t": "Peru assado com arroz e farofa"}, {"f": "n-pernil-molho.jpg", "t": "Molho de mostarda sobre o pernil"}, {"f": "n-costela.jpg", "t": "Costela suína com barbecue"}, {"f": "n-peru-travessa.jpg", "t": "Peru na travessa"}, {"f": "n-pernil.jpg", "t": "Pernil com molho de mostarda"}, {"f": "n-pernil-detalhe.jpg", "t": "Pernil fatiado, detalhe"}, {"f": "n-costela-cima.jpg", "t": "Costela vista de cima"}, {"f": "n-peru-tabua.jpg", "t": "Peru na tábua"}, {"f": "n-ceia.jpg", "t": "Ceia completa"}, {"f": "n-peru-vertical.jpg", "t": "Peru recheado"}], "reveillon": [{"f": "r-mesa.jpg", "t": "Mesa de Réveillon"}, {"f": "r-brinde.jpg", "t": "Brinde da virada"}, {"f": "r-couvert.jpg", "t": "Couvert"}, {"f": "r-mesa-cima.jpg", "t": "Menu completo visto de cima"}, {"f": "r-coalho.jpg", "t": "Queijo coalho com mel"}, {"f": "r-linguica.jpg", "t": "Linguiça com salada"}, {"f": "bife-creme.jpg", "t": "Bife sobre creme de espinafre"}, {"f": "r-teen-beef.jpg", "t": "Teen beef com batata"}, {"f": "vazio-farofa.jpg", "t": "Corte grelhado com farofa"}, {"f": "bife-batata.jpg", "t": "Bife com batata palha"}, {"f": "r-panqueca.jpg", "t": "Panqueca com sorvete"}, {"f": "r-cheesecake.jpg", "t": "Cheesecake de goiabada"}, {"f": "salada-manga.jpg", "t": "Salada com manga"}, {"f": "mesa-servida.jpg", "t": "Mesa servida"}], "wagyu": [{"f": "hero.jpg", "t": "Wagyu nas mãos do chef"}, {"f": "caixa-aberta.jpg", "t": "Wagyu na caixa"}, {"f": "wagyu-marmoreio.jpg", "t": "Marmoreio do wagyu"}, {"f": "caixa-intermezzo.jpg", "t": "Embalagem Intermezzo"}, {"f": "chef-retrato.jpg", "t": "O chef e a caixa"}, {"f": "tabua-wagyu.jpg", "t": "Wagyu na tábua"}, {"f": "wagyu-wasabi.jpg", "t": "Wagyu selado com wasabi"}, {"f": "wagyu-peca.jpg", "t": "Peça de wagyu"}, {"f": "chef-corte.jpg", "t": "Corte na bancada"}, {"f": "pacote.jpg", "t": "Pacote kraft"}]};
 const g=document.getElementById('gallery');
+const LIMIT=16; let expanded=false, current='all';
 PHOTOS.forEach((p,i)=>{
   const f=document.createElement('figure');f.tabIndex=0;f.dataset.c=p.c;f.dataset.i=i;
   f.innerHTML=`<img src="${p.f}" width="${p.w}" height="${p.h}" alt="${p.t}" loading="lazy"><figcaption>${p.t}</figcaption>`;
   g.appendChild(f);
 });
 const btns=[...document.querySelectorAll('#tabs button')];
-function filter(c){
-  btns.forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===c));
-  g.querySelectorAll('figure').forEach(f=>f.hidden=!(c==='all'||f.dataset.c===c));
+const moreBtn=document.getElementById('more');
+function render(){
+  let n=0;
+  g.querySelectorAll('figure').forEach(f=>{
+    const ok=current==='all'||f.dataset.c===current;
+    f.hidden=!ok||(!expanded&&current==='all'&&n>=LIMIT);
+    if(ok)n++;
+  });
+  moreBtn.parentElement.hidden=expanded||current!=='all';
 }
-btns.forEach(b=>b.addEventListener('click',()=>filter(b.dataset.f)));
-document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{filter(c.dataset.go);document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'start'});}));
-const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
-let cur=0;
-const visible=()=>[...g.querySelectorAll('figure:not([hidden])')].map(f=>+f.dataset.i);
-function show(i){cur=i;const p=PHOTOS[i];li.src=p.f;li.alt=p.t;lc.textContent=p.t;}
-function step(d){const v=visible();const k=v.indexOf(cur);show(v[(k+d+v.length)%v.length]);}
-function open(i){show(i);lb.classList.add('open');lb.querySelector('.x').focus();}
-function close(){lb.classList.remove('open');const f=g.querySelector(`figure[data-i="${cur}"]`);f&&f.focus();}
-g.addEventListener('click',e=>{const f=e.target.closest('figure');if(f)open(+f.dataset.i);});
-g.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f)open(+f.dataset.i);}});
+btns.forEach(b=>b.addEventListener('click',()=>{current=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+moreBtn.addEventListener('click',()=>{expanded=true;render();});
+render();
+
+/* modal */
+const lb=document.getElementById('lb'),box=document.getElementById('lbbox'),lc=document.getElementById('lbcap');
+let list=[],cur=0,lastFocus=null;
+function show(i){
+  cur=(i+list.length)%list.length;const m=list[cur];
+  box.innerHTML=m.v?`<video src="${m.v}" controls autoplay playsinline></video>`:`<img src="${m.f}" alt="${m.t}">`;
+  lc.textContent=m.t+(list.length>1?`  ·  ${cur+1} / ${list.length}`:'');
+  lb.querySelector('.prev').hidden=lb.querySelector('.next').hidden=list.length<2;
+}
+function open(l,i){list=l;lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.querySelector('.x').focus();}
+function close(){lb.classList.remove('open');box.innerHTML='';lastFocus&&lastFocus.focus();}
+const visiblePhotos=()=>[...g.querySelectorAll('figure:not([hidden])')].map(f=>PHOTOS[+f.dataset.i]);
+g.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const v=visiblePhotos();open(v,v.indexOf(PHOTOS[+f.dataset.i]));});
+g.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f){const v=visiblePhotos();open(v,v.indexOf(PHOTOS[+f.dataset.i]));}}});
+document.querySelectorAll('[data-proj]').forEach(b=>b.addEventListener('click',()=>open(PROJECTS[b.dataset.proj],+(b.dataset.idx||0))));
+document.querySelectorAll('.reel-card').forEach(b=>b.addEventListener('click',()=>{const all=[...document.querySelectorAll('.reel-card')].map(c=>({v:c.dataset.src,t:c.dataset.title}));open(all,+b.dataset.idx);}));
 lb.querySelector('.x').onclick=close;
-lb.querySelector('.prev').onclick=()=>step(-1);
-lb.querySelector('.next').onclick=()=>step(1);
+lb.querySelector('.prev').onclick=()=>show(cur-1);
+lb.querySelector('.next').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close();});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+
+/* reels: play muted while visible */
+const reels=document.getElementById('reels');
+document.getElementById('rprev').onclick=()=>reels.scrollBy({left:-reels.clientWidth*.8,behavior:'smooth'});
+document.getElementById('rnext').onclick=()=>reels.scrollBy({left:reels.clientWidth*.8,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.5});
+document.querySelectorAll('.reel-card video').forEach(v=>io.observe(v));
 </script>
 </body>
 </html>
