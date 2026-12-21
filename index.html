@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axel Murilo Fotografia</title>
 <meta name="description" content="Axel Murilo, fotógrafo e videomaker de gastronomia em São Paulo. Pratos, carnes, bastidores e campanhas para restaurantes.">
+<link rel="alternate" hreflang="pt-BR" href="https://axelmurilo.github.io/">
+<link rel="alternate" hreflang="en" href="https://axelmurilo.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://axelmurilo.github.io/en/">
+<script>(function(){try{var p=localStorage.getItem('lang');if(p==='en'||(!p&&!/^pt/i.test(navigator.language||''))){location.replace('en/'+location.hash);}}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -56,6 +60,10 @@ section{scroll-margin-top:84px}
 .menu{display:flex;gap:28px;font-family:var(--label);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
 .menu a:hover{color:var(--tan)}
 
+.lang{display:flex;gap:6px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.14em}
+.lang a{color:var(--muted);padding:4px 2px}
+.lang a[aria-current="true"]{color:var(--tan)}
+.nav-right{display:flex;align-items:center;gap:18px}
 /* hero */
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#2a1f16 0%,var(--bg) 60%)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(64px,8vw,110px);max-width:1320px}
@@ -143,6 +151,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,7.6vw,112px);
 .svc svg{width:40px;height:40px;color:var(--tan);stroke-width:1.3}
 .svc h3{font-family:var(--display);font-weight:500;font-size:21px;margin:12px 0 6px}
 .svc p{margin:0;color:var(--muted);font-size:15px}
+.svc.wide{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
 
 /* process */
 .process{background:var(--panel)}
@@ -208,7 +217,7 @@ footer p{color:var(--muted);font-size:13px;margin:6px 0}
 <header class="nav"><div class="wrap">
   <a class="logo" href="#inicio"><svg><use href="#cam"/></svg><span><b>AXEL MURILO</b><small>FOTO · VÍDEO</small></span></a>
   <nav class="menu" aria-label="Menu"><a href="#projetos">Projetos</a><a href="#videos">Vídeos</a><a href="#portfolio">Portfólio</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
-  <a class="btn" href="https://wa.me/5511958652530">Pedir <span class="hide-s">orçamento</span></a>
+  <div class="nav-right"><nav class="lang" aria-label="Idioma"><a href="./" data-lang="pt" aria-current="true">PT</a><span aria-hidden="true">|</span><a href="en/" data-lang="en" >EN</a></nav><a class="btn" href="https://wa.me/5511958652530">Pedir <span class="hide-s">orçamento</span></a></div>
 </div></header>
 
 <main>
@@ -282,6 +291,7 @@ footer p{color:var(--muted);font-size:13px;margin:6px 0}
       <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M6 16l18-9 18 9-18 9z"/><path d="M6 16v16l18 9 18-9V16M24 25v16"/></svg><h3>Produto</h3><p>Cortes, embalagens e peças inteiras, com o detalhe que mostra a qualidade.</p></div>
       <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="6" y="12" width="26" height="24"/><path d="M32 20l10-6v20l-10-6"/></svg><h3>Vídeo</h3><p>Reels, bastidores e vídeos institucionais para redes e site.</p></div>
       <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="7" y="10" width="34" height="31"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25l2 4 4.5.6-3.2 3 .8 4.4-4.1-2.2-4.1 2.2.8-4.4-3.2-3 4.5-.6z"/></svg><h3>Campanhas</h3><p>Natal, Réveillon e datas comerciais, com mesa montada e cenário.</p></div>
+      <div class="svc wide"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="5" y="9" width="38" height="24"/><path d="M17 41h14M24 33v8M19 17l8 4-8 4z"/></svg><h3>Edição remota (S-Log3)</h3><p>Edito material gravado por outros videomakers e produtoras, com correção de cor de S-Log3 e entrega de reels verticais prontos para postar.</p></div>
     </div>
   </div>
 </div></section>
@@ -378,6 +388,7 @@ document.getElementById('rprev').onclick=()=>reels.scrollBy({left:-reels.clientW
 document.getElementById('rnext').onclick=()=>reels.scrollBy({left:reels.clientWidth*.8,behavior:'smooth'});
 const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.5});
 document.querySelectorAll('.reel-card video').forEach(v=>io.observe(v));
+document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
 </script>
 </body>
 </html>
