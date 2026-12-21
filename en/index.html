@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axel Murilo | Food Photographer &amp; Video Editor</title>
+<meta name="description" content="Axel Murilo, food photographer and video editor based in São Paulo, Brazil. Dishes, meat, behind the scenes, campaigns and remote video editing for restaurants and food brands.">
+<link rel="alternate" hreflang="pt-BR" href="https://axelmurilo.github.io/">
+<link rel="alternate" hreflang="en" href="https://axelmurilo.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://axelmurilo.github.io/en/">
+<base href="../">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: photographer site. Split hero with a live video, featured projects, reels, tabbed gallery, about, services, process, CTA. Single dark theme by choice. */
+:root{
+  --bg:#111010;
+  --panel:#1a1816;
+  --panel2:#211e1b;
+  --ink:#f2ece4;
+  --muted:#a59c90;
+  --tan:#c9a27a;
+  --line:#2f2b27;
+  --display:"Playfair Display", Georgia, serif;
+  --body:"Barlow", "Helvetica Neue", Arial, sans-serif;
+  --label:"Barlow Condensed", "Arial Narrow", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--tan);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.label{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.label::before{content:"";width:36px;height:1px;background:var(--tan)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.8vw,52px);line-height:1.12;margin:0 0 20px;text-wrap:balance}
+h2 em,h1 em,h3 em{font-style:italic;color:var(--tan)}
+.lead{color:var(--muted);max-width:58ch;margin:0}
+.rule{height:1px;background:var(--tan);opacity:.55;margin:26px 0;max-width:420px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:13px 24px;border:1px solid var(--tan);background:none;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.btn.solid{background:var(--tan);color:#15120f}
+.btn:hover{background:var(--tan);color:#15120f}
+.btn.solid:hover{background:transparent;color:var(--tan)}
+section{scroll-margin-top:84px}
+.sec{padding:clamp(80px,10vw,130px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head h2{margin:0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(17,16,16,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px;max-width:1320px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:34px;height:34px;color:var(--tan)}
+.logo b{white-space:nowrap;font-family:var(--label);font-weight:600;font-size:21px;letter-spacing:.2em;line-height:1}
+.logo small{display:block;font-family:var(--label);font-size:11px;letter-spacing:.32em;color:var(--muted);margin-top:4px}
+.menu{display:flex;gap:28px;font-family:var(--label);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.menu a:hover{color:var(--tan)}
+
+.lang{display:flex;gap:6px;font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.14em}
+.lang a{color:var(--muted);padding:4px 2px}
+.lang a[aria-current="true"]{color:var(--tan)}
+.nav-right{display:flex;align-items:center;gap:18px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#2a1f16 0%,var(--bg) 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(64px,8vw,110px);max-width:1320px}
+.hi{font-family:var(--label);font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:.14em;text-transform:uppercase;margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,7.6vw,112px);line-height:.98;margin:8px 0 26px;letter-spacing:-.01em}
+.hero p.intro{max-width:44ch;color:#d9d0c4;margin:0 0 34px;font-size:18px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(20px,4vw,44px);margin-top:48px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.facts div{font-family:var(--label);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:0;text-transform:none;color:var(--ink)}
+.stage{position:relative;height:clamp(460px,46vw,640px)}
+.stage .reel{position:absolute;right:6%;top:0;width:54%;height:100%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6);border:1px solid #3a332c}
+.stage .reel video{width:100%;height:100%;object-fit:cover}
+.stage .ph1{position:absolute;left:0;bottom:8%;width:48%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.6);border:6px solid var(--bg);z-index:2}
+.stage .ph2{position:absolute;left:12%;top:4%;width:34%;aspect-ratio:1;object-fit:cover;opacity:.9;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.stage .tag{position:absolute;right:calc(6% + 14px);bottom:14px;z-index:3;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;background:rgba(17,16,16,.75);padding:6px 10px;display:flex;align-items:center;gap:8px}
+.stage .tag i{width:7px;height:7px;border-radius:50%;background:#e0533d;display:block}
+
+/* clients */
+.clients{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0}
+.clients .wrap{display:flex;align-items:center;justify-content:center;gap:clamp(28px,7vw,96px);flex-wrap:wrap}
+.clients .label{margin:0}
+.wm{font-family:var(--display);font-size:30px;letter-spacing:.04em;opacity:.85}
+.wm.caps{font-family:var(--label);font-weight:600;letter-spacing:.32em;font-size:22px}
+
+/* projects */
+.project{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:center;margin-bottom:clamp(80px,10vw,130px)}
+.project:last-child{margin-bottom:0}
+.p-media{grid-column:1/8;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(380px,40vw,560px)}
+.p-media button{border:0;padding:0;background:var(--panel);cursor:zoom-in;overflow:hidden;position:relative}
+.p-media button:first-child{grid-row:1/3}
+.p-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.p-media button:hover img{transform:scale(1.04)}
+.p-text{grid-column:9/13}
+.project.flip .p-media{grid-column:6/13;grid-row:1}
+.project.flip .p-text{grid-column:1/5;grid-row:1}
+.p-text .meta{font-family:var(--label);font-weight:600;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--tan);margin:0 0 12px}
+.p-text h3{font-family:var(--display);font-weight:400;font-size:clamp(32px,3.2vw,44px);line-height:1.08;margin:0 0 18px}
+.p-text p{color:var(--muted);margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.tags li{font-family:var(--label);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:4px 12px;color:var(--ink)}
+.count{font-family:var(--display);font-style:italic;color:var(--tan)}
+
+/* videos */
+.videos{background:var(--panel)}
+.feature{position:relative;margin-bottom:28px;background:#000}
+.feature video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,22vw,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--tan) transparent}
+.reel-card{scroll-snap-align:start;position:relative;aspect-ratio:9/16;overflow:hidden;background:#000;border:0;padding:0;cursor:pointer;color:var(--ink);text-align:left;font:inherit;min-width:0}
+.reel-card video{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.reel-card:hover video{transform:scale(1.04)}
+.reel-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0) 45%)}
+.reel-card span{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.reel-card small{display:block;font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--tan)}
+.reel-card b{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2}
+.reel-card .play{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.6);display:grid;place-items:center}
+.reel-card .play::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover{border-color:var(--tan);color:var(--tan)}
+
+/* gallery */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.tabs button{font-family:var(--label);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;background:none;color:var(--muted);border:1px solid transparent;padding:7px 16px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--tan)}
+.masonry{columns:4 240px;column-gap:14px}
+.masonry figure{margin:0 0 14px;break-inside:avoid;position:relative;overflow:hidden;cursor:zoom-in;background:var(--panel)}
+.masonry img{width:100%;height:auto;transition:transform .7s,opacity .3s}
+.masonry figure:hover img{transform:scale(1.04);opacity:.78}
+.masonry figcaption{position:absolute;left:14px;right:14px;bottom:12px;font-family:var(--label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px;opacity:0;transition:opacity .3s}
+.masonry figure:hover figcaption,.masonry figure:focus-visible figcaption{opacity:1}
+.masonry figure[hidden]{display:none}
+.more{text-align:center;margin-top:28px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(40px,6vw,90px);align-items:center}
+.collage{position:relative;aspect-ratio:1/0.92}
+.collage img{position:absolute;object-fit:cover;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.collage .c1{left:22%;top:0;width:60%;height:66%}
+.collage .c2{left:0;top:40%;width:52%;height:52%;z-index:2}
+.collage .c3{right:0;top:58%;width:42%;height:42%;z-index:3;border:6px solid var(--bg)}
+.about p{color:var(--muted);margin:0 0 16px;max-width:56ch}
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 30px;margin-top:34px}
+.svc svg{width:40px;height:40px;color:var(--tan);stroke-width:1.3}
+.svc h3{font-family:var(--display);font-weight:500;font-size:21px;margin:12px 0 6px}
+.svc p{margin:0;color:var(--muted);font-size:15px}
+.svc.wide{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
+
+/* process */
+.process{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:40px;counter-reset:st}
+.step{border-top:1px solid var(--line);padding-top:22px}
+.step::before{counter-increment:st;content:"0" counter(st);font-family:var(--display);font-size:40px;color:var(--tan);line-height:1}
+.step h3{font-family:var(--display);font-weight:500;font-size:21px;margin:14px 0 8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* cta */
+.cta{position:relative;overflow:hidden;text-align:center}
+.cta > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(14,12,10,.72)}
+.cta .wrap{position:relative;z-index:2;padding-top:clamp(90px,11vw,150px);padding-bottom:clamp(90px,11vw,150px)}
+.cta p.k{color:#d9d0c4;margin:0 0 10px;font-size:18px}
+.cta h2{font-size:clamp(42px,5.6vw,76px);display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:40px}
+.cta h2::before,.cta h2::after{content:"";width:clamp(30px,6vw,80px);height:1px;background:var(--tan)}
+.cta .contacts{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+footer{padding:56px 0 40px;text-align:center;border-top:1px solid var(--line)}
+footer .logo{justify-content:center;margin-bottom:24px}
+footer nav{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;font-family:var(--label);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:14px;margin-bottom:22px}
+footer nav a:hover{color:var(--tan)}
+footer p{color:var(--muted);font-size:13px;margin:6px 0}
+
+/* modal (photos and videos) */
+.lb{position:fixed;inset:0;background:rgba(8,7,6,.97);z-index:50;display:none;align-items:center;justify-content:center;padding:56px 72px}
+.lb.open{display:flex}
+.lb img,.lb video{max-height:100%;max-width:100%;object-fit:contain}
+.lb .cap{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.lb button{position:absolute;background:none;border:0;color:var(--ink);font:inherit;font-size:32px;cursor:pointer;padding:12px 18px;line-height:1}
+.lb .x{top:10px;right:14px}
+.lb .prev{left:8px;top:50%;transform:translateY(-50%)}
+.lb .next{right:8px;top:50%;transform:translateY(-50%)}
+
+@media (max-width:980px){
+  .menu{display:none}
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .stage{height:520px}
+  .p-media,.project.flip .p-media,.p-text,.project.flip .p-text{grid-column:1/-1;grid-row:auto}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .nav .btn{padding:10px 14px;font-size:12px}
+  .logo small{display:none}
+  .hide-s{display:none}
+  .facts{gap:18px 28px}
+  .facts b{font-size:22px}
+  .logo b{font-size:17px;letter-spacing:.14em}
+  .stage{height:440px}
+  .p-media{height:320px}
+  .svc-grid,.steps{grid-template-columns:1fr}
+  .lb{padding:56px 10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cam" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 15h9l3-5h12l3 5h9v23H6z"/><circle cx="24" cy="26" r="8"/><circle cx="24" cy="26" r="3.5"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="en/#inicio"><svg><use href="en/#cam"/></svg><span><b>AXEL MURILO</b><small>PHOTO · VIDEO</small></span></a>
+  <nav class="menu" aria-label="Menu"><a href="en/#projetos">Projects</a><a href="en/#videos">Videos</a><a href="en/#portfolio">Portfolio</a><a href="en/#sobre">About</a><a href="en/#contato">Contact</a></nav>
+  <div class="nav-right"><nav class="lang" aria-label="Language"><a href="./" data-lang="pt" >PT</a><span aria-hidden="true">|</span><a href="en/" data-lang="en" aria-current="true">EN</a></nav><a class="btn" href="https://wa.me/5511958652530">Get a <span class="hide-s">quote</span></a></div>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="hi">Hi! I'm</p>
+      <h1>Axel <em>Murilo</em></h1>
+      <p class="intro">Food photographer and video editor based in São Paulo, Brazil. I create photos and videos of dishes, meat, kitchens and campaigns for restaurants and food brands, and I edit footage remotely for production companies worldwide.</p>
+      <div class="ctas"><a class="btn solid" href="en/#projetos">See projects</a><a class="btn" href="en/#contato">Get in touch</a></div>
+      <div class="facts">
+        <div><b>Photo</b>Menu &amp; product</div>
+        <div><b>Video</b>Reels &amp; brand films</div>
+        <div><b>Editing</b>Remote, S-Log3</div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <img class="ph2" src="a-drink.jpg" alt="">
+      <div class="reel"><video src="hero-loop.mp4" poster="hero-loop.jpg" autoplay muted loop playsinline></video></div>
+      <img class="ph1" src="n-peru-vertical.jpg" alt="">
+      <span class="tag"><i></i>Reel · Varanda Grill</span>
+    </div>
+  </div>
+</section>
+
+<section class="clients" aria-label="Clients">
+  <div class="wrap"><p class="label">Worked with</p><span class="wm caps">VARANDA GRILL</span><span class="wm">Intermezzo</span></div>
+</section>
+
+<section class="sec" id="projetos"><div class="wrap">
+  <div class="head"><div><p class="label">Featured projects</p><h2>Recent <em>campaigns</em></h2></div><p class="lead">Full shoots, from the brief to delivering images for menus, social media, email and websites.</p></div>
+  <article class="project"><div class="p-media"><button type="button" data-proj="natal" data-idx="0" aria-label="Open photo: Roast turkey with rice and farofa"><img src="n-peru-panelas.jpg" alt="Roast turkey with rice and farofa" loading="lazy"></button><button type="button" data-proj="natal" data-idx="1" aria-label="Open photo: Mustard sauce over the pork leg"><img src="n-pernil-molho.jpg" alt="Mustard sauce over the pork leg" loading="lazy"></button><button type="button" data-proj="natal" data-idx="2" aria-label="Open photo: Barbecue pork ribs"><img src="n-costela.jpg" alt="Barbecue pork ribs" loading="lazy"></button></div><div class="p-text"><p class="meta">Varanda Grill · Christmas 2026</p><h3>Christmas <em>delivery</em></h3><p>Christmas dinner to-go: roast turkey, pork leg with mustard sauce and barbecue ribs. The photos became a WhatsApp catalog, carousel, stories, email and a sales page.</p><ul class="tags"><li>Product</li><li>Delivery</li><li>Campaign</li></ul><button type="button" class="btn" data-proj="natal" data-idx="0">See all <span class="count">10</span> photos</button></div></article><article class="project flip"><div class="p-media"><button type="button" data-proj="reveillon" data-idx="0" aria-label="Open photo: New Year's Eve table"><img src="r-mesa.jpg" alt="New Year's Eve table" loading="lazy"></button><button type="button" data-proj="reveillon" data-idx="1" aria-label="Open photo: Bread basket and starters"><img src="r-couvert.jpg" alt="Bread basket and starters" loading="lazy"></button><button type="button" data-proj="reveillon" data-idx="2" aria-label="Open photo: Full menu from above"><img src="r-mesa-cima.jpg" alt="Full menu from above" loading="lazy"></button></div><div class="p-text"><p class="meta">Varanda Grill · New Year's Eve 2026</p><h3>New Year's Eve <em>menu</em></h3><p>A seven-course menu shot dish by dish and on the set table, from the bread basket to dessert. Used for carousels, a booklet, email and bookings.</p><ul class="tags"><li>Menu</li><li>Table setting</li><li>Campaign</li></ul><button type="button" class="btn" data-proj="reveillon" data-idx="0">See all <span class="count">13</span> photos</button></div></article><article class="project"><div class="p-media"><button type="button" data-proj="wagyu" data-idx="0" aria-label="Open photo: Wagyu in the chef's hands"><img src="hero.jpg" alt="Wagyu in the chef's hands" loading="lazy"></button><button type="button" data-proj="wagyu" data-idx="1" aria-label="Open photo: Wagyu in the box"><img src="caixa-aberta.jpg" alt="Wagyu in the box" loading="lazy"></button><button type="button" data-proj="wagyu" data-idx="2" aria-label="Open photo: Wagyu marbling"><img src="wagyu-marmoreio.jpg" alt="Wagyu marbling" loading="lazy"></button></div><div class="p-text"><p class="meta">Intermezzo · Wagyu Japan</p><h3>Wagyu, from box <em>to grill</em></h3><p>From the marbling of the raw cut to the box delivered to the customer. Product and behind-the-scenes with the chef, for e-commerce and social media.</p><ul class="tags"><li>Product</li><li>Behind the scenes</li><li>E-commerce</li></ul><button type="button" class="btn" data-proj="wagyu" data-idx="0">See all <span class="count">9</span> photos</button></div></article>
+</div></section>
+
+<section class="sec videos" id="videos"><div class="wrap">
+  <div class="head"><div><p class="label">Videos</p><h2>Food in <em>motion</em></h2></div>
+    <div class="arrows"><button type="button" id="rprev" aria-label="Previous videos">‹</button><button type="button" id="rnext" aria-label="Next videos">›</button></div></div>
+  <div class="feature"><video src="dining-experience.mp4" poster="dining-experience.jpg" controls preload="none" playsinline></video></div>
+  <div class="reels" id="reels"><button type="button" class="reel-card" data-idx="0" data-src="varanda-brasa.mp4" data-title="Fire and steak · Varanda Grill" aria-label="Watch: Fire and steak"><video src="varanda-brasa.mp4" poster="varanda-brasa.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>Fire and steak</b></span></button><button type="button" class="reel-card" data-idx="1" data-src="varanda-30.mp4" data-title="30 years of Varanda · Varanda Grill" aria-label="Watch: 30 years of Varanda"><video src="varanda-30.mp4" poster="varanda-30.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>30 years of Varanda</b></span></button><button type="button" class="reel-card" data-idx="2" data-src="varanda-chef.mp4" data-title="From the cut to the glass · Varanda Grill" aria-label="Watch: From the cut to the glass"><video src="varanda-chef.mp4" poster="varanda-chef.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>From the cut to the glass</b></span></button><button type="button" class="reel-card" data-idx="3" data-src="varanda-salao.mp4" data-title="Dinner service · Varanda Grill" aria-label="Watch: Dinner service"><video src="varanda-salao.mp4" poster="varanda-salao.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>Dinner service</b></span></button><button type="button" class="reel-card" data-idx="4" data-src="varanda-drink.mp4" data-title="House cocktail · Varanda Grill" aria-label="Watch: House cocktail"><video src="varanda-drink.mp4" poster="varanda-drink.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>House cocktail</b></span></button><button type="button" class="reel-card" data-idx="5" data-src="varanda-coqueteis.mp4" data-title="Cocktail menu · Varanda Grill" aria-label="Watch: Cocktail menu"><video src="varanda-coqueteis.mp4" poster="varanda-coqueteis.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Varanda Grill</small><b>Cocktail menu</b></span></button><button type="button" class="reel-card" data-idx="6" data-src="intermezzo-corte.mp4" data-title="Premium cuts · Intermezzo" aria-label="Watch: Premium cuts"><video src="intermezzo-corte.mp4" poster="intermezzo-corte.jpg" muted loop playsinline preload="none"></video><i class="play"></i><span><small>Intermezzo</small><b>Premium cuts</b></span></button></div>
+</div></section>
+
+<section class="sec" id="portfolio"><div class="wrap">
+  <div class="head"><div><p class="label">Portfolio</p><h2>All <em>photos</em></h2></div></div>
+  <div class="tabs" role="group" aria-label="Filter portfolio" id="tabs">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="natal" aria-pressed="false">Christmas</button>
+    <button type="button" data-f="reveillon" aria-pressed="false">New Year's</button>
+    <button type="button" data-f="ambientes" aria-pressed="false">Interiors &amp; bar</button>
+    <button type="button" data-f="carnes" aria-pressed="false">Meat &amp; wagyu</button>
+    <button type="button" data-f="bastidores" aria-pressed="false">Behind the scenes</button>
+    <button type="button" data-f="casual" aria-pressed="false">Casual</button>
+  </div>
+  <div class="masonry" id="gallery"></div>
+  <div class="more"><button type="button" class="btn" id="more">See more photos</button></div>
+</div></section>
+
+<section class="sec" id="sobre"><div class="wrap about">
+  <div class="collage">
+    <img class="c1" src="r-mesa.jpg" alt="New Year's Eve table" loading="lazy">
+    <img class="c2" src="tbone.jpg" alt="Sliced T-bone" loading="lazy">
+    <img class="c3" src="n-pernil-molho.jpg" alt="Mustard sauce over the pork leg" loading="lazy">
+  </div>
+  <div>
+    <p class="label">About me</p>
+    <h2>Photos and videos that make you <em>hungry</em>.</h2>
+    <div class="rule"></div>
+    <p>I work inside the kitchen, close to the cooks. I set up my lights in the restaurant itself and shoot each dish the moment it leaves the pass.</p>
+    <p>The result is imagery that shows what guests will really get, with the feel of the place.</p>
+    <div class="svc-grid" id="servicos">
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="9" y="6" width="30" height="36"/><path d="M15 15h18M15 22h18M15 29h12"/></svg><h3>Menu</h3><p>Dishes shot with consistent light and angles for menus, websites and delivery apps.</p></div>
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M6 16l18-9 18 9-18 9z"/><path d="M6 16v16l18 9 18-9V16M24 25v16"/></svg><h3>Product</h3><p>Cuts, packaging and whole pieces, with the detail that shows quality.</p></div>
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="6" y="12" width="26" height="24"/><path d="M32 20l10-6v20l-10-6"/></svg><h3>Video</h3><p>Reels, behind-the-scenes and brand films for social media and websites.</p></div>
+      <div class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="7" y="10" width="34" height="31"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25l2 4 4.5.6-3.2 3 .8 4.4-4.1-2.2-4.1 2.2.8-4.4-3.2-3 4.5-.6z"/></svg><h3>Campaigns</h3><p>Christmas, New Year's Eve and seasonal promotions, with styled tables and sets.</p></div>
+      <div class="svc wide"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor"><rect x="5" y="9" width="38" height="24"/><path d="M17 41h14M24 33v8M19 17l8 4-8 4z"/></svg><h3>Remote video editing (S-Log3)</h3><p>I edit footage shot by other videographers and production companies, with S-Log3 color grading, delivering vertical reels ready to post. Paid in USD.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec process" aria-labelledby="pt"><div class="wrap">
+  <p class="label">How it works</p>
+  <h2 id="pt">From brief to <em>delivery</em></h2>
+  <div class="steps">
+    <div class="step"><h3>Brief</h3><p>We talk about the dishes or footage, where it will be used and the look you're after.</p></div>
+    <div class="step"><h3>Production</h3><p>I bring lights and camera to the kitchen, or receive your raw files remotely.</p></div>
+    <div class="step"><h3>Editing</h3><p>Color grading and video editing, consistent across the whole campaign.</p></div>
+    <div class="step"><h3>Delivery</h3><p>Files sized for menus, websites, delivery apps, feed and stories.</p></div>
+  </div>
+</div></section>
+
+<section class="cta" id="contato">
+  <img src="n-ceia.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <p class="k">Need new photos, videos or an editor?</p>
+    <h2>Get in touch</h2>
+    <div class="contacts">
+      <a class="btn solid" href="https://wa.me/5511958652530">WhatsApp +55 11 95865-2530</a>
+      <a class="btn" href="mailto:axelmurilo2016@gmail.com">axelmurilo2016@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="en/#inicio"><svg><use href="en/#cam"/></svg><span><b>AXEL MURILO</b><small>PHOTO · VIDEO</small></span></a>
+  <nav aria-label="Footer"><a href="en/#projetos">Projects</a><a href="en/#videos">Videos</a><a href="en/#portfolio">Portfolio</a><a href="en/#sobre">About</a><a href="en/#contato">Contact</a></nav>
+  <p>São Paulo, Brazil · +55 11 95865-2530 · axelmurilo2016@gmail.com</p>
+  <p>© 2026 Axel Murilo</p>
+</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged media">
+  <button type="button" class="x" aria-label="Close">×</button>
+  <button type="button" class="prev" aria-label="Previous">‹</button>
+  <div id="lbbox" style="display:contents"></div>
+  <button type="button" class="next" aria-label="Next">›</button>
+  <div class="cap" id="lbcap"></div>
+</div>
+
+<script>
+const PHOTOS = [{"f": "n-peru-panelas.jpg", "t": "Roast turkey with rice and farofa", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-peru-travessa.jpg", "t": "Turkey in the dish", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-peru-vertical.jpg", "t": "Stuffed turkey", "c": "natal", "w": 1298, "h": 1800}, {"f": "a-salao-noite.jpg", "t": "Dining room at night", "c": "ambientes", "w": 1080, "h": 1350}, {"f": "n-peru-tabua.jpg", "t": "Turkey on the board", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-pernil.jpg", "t": "Pork leg with mustard sauce", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-pernil-molho.jpg", "t": "Mustard sauce over the pork leg", "c": "natal", "w": 1200, "h": 1800}, {"f": "a-salao-jardim.jpg", "t": "Dining room and garden", "c": "ambientes", "w": 1440, "h": 1800}, {"f": "n-pernil-detalhe.jpg", "t": "Sliced pork leg, detail", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-costela.jpg", "t": "Barbecue pork ribs", "c": "natal", "w": 1800, "h": 1200}, {"f": "n-costela-cima.jpg", "t": "Ribs from above", "c": "natal", "w": 1800, "h": 1200}, {"f": "a-mesa-posta.jpg", "t": "Table setting", "c": "ambientes", "w": 1440, "h": 1800}, {"f": "n-ceia.jpg", "t": "Full Christmas spread", "c": "natal", "w": 1800, "h": 1200}, {"f": "r-mesa.jpg", "t": "New Year's Eve table", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-mesa-cima.jpg", "t": "Full menu from above", "c": "reveillon", "w": 1800, "h": 1528}, {"f": "a-bar.jpg", "t": "The bar", "c": "ambientes", "w": 1440, "h": 1800}, {"f": "r-couvert.jpg", "t": "Bread basket and starters", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-coalho.jpg", "t": "Grilled cheese with honey", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-linguica.jpg", "t": "Sausage with salad", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "a-drink.jpg", "t": "Cocktail being poured", "c": "ambientes", "w": 1080, "h": 1350}, {"f": "r-teen-beef.jpg", "t": "Teen beef with potatoes", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-panqueca.jpg", "t": "Crêpe with ice cream", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "r-cheesecake.jpg", "t": "Guava cheesecake", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "mesa-natal.jpg", "t": "Christmas table", "c": "natal", "w": 1800, "h": 1200}, {"f": "tender-abobora.jpg", "t": "Glazed ham with pumpkin purée", "c": "natal", "w": 1800, "h": 1200}, {"f": "empanado-ouro.jpg", "t": "Breaded cutlet with roasted garlic", "c": "natal", "w": 1800, "h": 1200}, {"f": "bife-creme.jpg", "t": "Steak on creamed spinach", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "mesa-servida.jpg", "t": "Dinner table", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "linguica-salada.jpg", "t": "Sausage and fresh salad", "c": "reveillon", "w": 1800, "h": 1478}, {"f": "vazio-farofa.jpg", "t": "Grilled cut with farofa", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "bife-batata.jpg", "t": "Steak with shoestring potatoes", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "salada-manga.jpg", "t": "Mango salad", "c": "reveillon", "w": 1800, "h": 1200}, {"f": "tbone-detalhe.jpg", "t": "T-bone, detail", "c": "carnes", "w": 1800, "h": 1200}, {"f": "tbone.jpg", "t": "Sliced T-bone", "c": "carnes", "w": 1800, "h": 1200}, {"f": "tbone-lateral.jpg", "t": "T-bone served", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-marmoreio.jpg", "t": "Wagyu marbling", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-peca.jpg", "t": "Wagyu cut", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-cortes.jpg", "t": "Wagyu steaks", "c": "carnes", "w": 1800, "h": 1200}, {"f": "wagyu-wasabi.jpg", "t": "Seared wagyu with wasabi", "c": "carnes", "w": 1800, "h": 1200}, {"f": "chef-retrato.jpg", "t": "The chef and the box", "c": "bastidores", "w": 1200, "h": 1800}, {"f": "caixa-intermezzo.jpg", "t": "Intermezzo packaging", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "caixa-aberta.jpg", "t": "Wagyu in the box", "c": "bastidores", "w": 1800, "h": 1522}, {"f": "tabua-wagyu.jpg", "t": "Wagyu on the board", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "pacote.jpg", "t": "Kraft package", "c": "bastidores", "w": 1800, "h": 1200}, {"f": "burger.jpg", "t": "Cheeseburger", "c": "casual", "w": 1800, "h": 1200}, {"f": "combo.jpg", "t": "Two-burger combo", "c": "casual", "w": 1800, "h": 1200}, {"f": "fish-chips.jpg", "t": "Fish and chips", "c": "casual", "w": 1800, "h": 1200}, {"f": "fish-chips-mesa.jpg", "t": "Fish and chips at the table", "c": "casual", "w": 1800, "h": 1200}];
+const PROJECTS = {"natal": [{"f": "n-peru-panelas.jpg", "t": "Roast turkey with rice and farofa"}, {"f": "n-pernil-molho.jpg", "t": "Mustard sauce over the pork leg"}, {"f": "n-costela.jpg", "t": "Barbecue pork ribs"}, {"f": "n-peru-travessa.jpg", "t": "Turkey in the dish"}, {"f": "n-pernil.jpg", "t": "Pork leg with mustard sauce"}, {"f": "n-pernil-detalhe.jpg", "t": "Sliced pork leg, detail"}, {"f": "n-costela-cima.jpg", "t": "Ribs from above"}, {"f": "n-peru-tabua.jpg", "t": "Turkey on the board"}, {"f": "n-ceia.jpg", "t": "Full Christmas spread"}, {"f": "n-peru-vertical.jpg", "t": "Stuffed turkey"}], "reveillon": [{"f": "r-mesa.jpg", "t": "New Year's Eve table"}, {"f": "r-couvert.jpg", "t": "Bread basket and starters"}, {"f": "r-mesa-cima.jpg", "t": "Full menu from above"}, {"f": "r-coalho.jpg", "t": "Grilled cheese with honey"}, {"f": "r-linguica.jpg", "t": "Sausage with salad"}, {"f": "bife-creme.jpg", "t": "Steak on creamed spinach"}, {"f": "r-teen-beef.jpg", "t": "Teen beef with potatoes"}, {"f": "vazio-farofa.jpg", "t": "Grilled cut with farofa"}, {"f": "bife-batata.jpg", "t": "Steak with shoestring potatoes"}, {"f": "r-panqueca.jpg", "t": "Crêpe with ice cream"}, {"f": "r-cheesecake.jpg", "t": "Guava cheesecake"}, {"f": "salada-manga.jpg", "t": "Mango salad"}, {"f": "mesa-servida.jpg", "t": "Dinner table"}], "wagyu": [{"f": "hero.jpg", "t": "Wagyu in the chef's hands"}, {"f": "caixa-aberta.jpg", "t": "Wagyu in the box"}, {"f": "wagyu-marmoreio.jpg", "t": "Wagyu marbling"}, {"f": "caixa-intermezzo.jpg", "t": "Intermezzo packaging"}, {"f": "chef-retrato.jpg", "t": "The chef and the box"}, {"f": "tabua-wagyu.jpg", "t": "Wagyu on the board"}, {"f": "wagyu-wasabi.jpg", "t": "Seared wagyu with wasabi"}, {"f": "wagyu-peca.jpg", "t": "Wagyu cut"}, {"f": "pacote.jpg", "t": "Kraft package"}]};
+const g=document.getElementById('gallery');
+const LIMIT=16; let expanded=false, current='all';
+PHOTOS.forEach((p,i)=>{
+  const f=document.createElement('figure');f.tabIndex=0;f.dataset.c=p.c;f.dataset.i=i;
+  f.innerHTML=`<img src="${p.f}" width="${p.w}" height="${p.h}" alt="${p.t}" loading="lazy"><figcaption>${p.t}</figcaption>`;
+  g.appendChild(f);
+});
+const btns=[...document.querySelectorAll('#tabs button')];
+const moreBtn=document.getElementById('more');
+function render(){
+  let n=0;
+  g.querySelectorAll('figure').forEach(f=>{
+    const ok=current==='all'||f.dataset.c===current;
+    f.hidden=!ok||(!expanded&&current==='all'&&n>=LIMIT);
+    if(ok)n++;
+  });
+  moreBtn.parentElement.hidden=expanded||current!=='all';
+}
+btns.forEach(b=>b.addEventListener('click',()=>{current=b.dataset.f;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));render();}));
+moreBtn.addEventListener('click',()=>{expanded=true;render();});
+render();
+
+/* modal */
+const lb=document.getElementById('lb'),box=document.getElementById('lbbox'),lc=document.getElementById('lbcap');
+let list=[],cur=0,lastFocus=null;
+function show(i){
+  cur=(i+list.length)%list.length;const m=list[cur];
+  box.innerHTML=m.v?`<video src="${m.v}" controls autoplay playsinline></video>`:`<img src="${m.f}" alt="${m.t}">`;
+  lc.textContent=m.t+(list.length>1?`  ·  ${cur+1} / ${list.length}`:'');
+  lb.querySelector('.prev').hidden=lb.querySelector('.next').hidden=list.length<2;
+}
+function open(l,i){list=l;lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.querySelector('.x').focus();}
+function close(){lb.classList.remove('open');box.innerHTML='';lastFocus&&lastFocus.focus();}
+const visiblePhotos=()=>[...g.querySelectorAll('figure:not([hidden])')].map(f=>PHOTOS[+f.dataset.i]);
+g.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const v=visiblePhotos();open(v,v.indexOf(PHOTOS[+f.dataset.i]));});
+g.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=e.target.closest('figure');if(f){const v=visiblePhotos();open(v,v.indexOf(PHOTOS[+f.dataset.i]));}}});
+document.querySelectorAll('[data-proj]').forEach(b=>b.addEventListener('click',()=>open(PROJECTS[b.dataset.proj],+(b.dataset.idx||0))));
+document.querySelectorAll('.reel-card').forEach(b=>b.addEventListener('click',()=>{const all=[...document.querySelectorAll('.reel-card')].map(c=>({v:c.dataset.src,t:c.dataset.title}));open(all,+b.dataset.idx);}));
+lb.querySelector('.x').onclick=close;
+lb.querySelector('.prev').onclick=()=>show(cur-1);
+lb.querySelector('.next').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+
+/* reels: play muted while visible */
+const reels=document.getElementById('reels');
+document.getElementById('rprev').onclick=()=>reels.scrollBy({left:-reels.clientWidth*.8,behavior:'smooth'});
+document.getElementById('rnext').onclick=()=>reels.scrollBy({left:reels.clientWidth*.8,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){v.play().catch(()=>{});}else{v.pause();}}),{threshold:.5});
+document.querySelectorAll('.reel-card video').forEach(v=>io.observe(v));
+document.querySelectorAll('.lang a').forEach(a=>a.addEventListener('click',()=>{try{localStorage.setItem('lang',a.dataset.lang)}catch(e){}}));
+</script>
+</body>
+</html>
